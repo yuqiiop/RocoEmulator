@@ -2,7 +2,7 @@
 
 洛克王国世界回合制对战模拟器。纯静态前端，入口为 [index.html](index.html)，可离线运行。
 
-在线页面：<https://yuqiiop.github.io/RocoEmulator/>
+在线页面：<https://bronya.xyz.ci/RocoEmulator/>
 
 ![对战界面](docs/screenshots/battle.webp)
 
