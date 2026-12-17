@@ -573,6 +573,48 @@ nav button:hover:not(:disabled) { transform: translateY(-1px); }
 .handoff-card p { margin: 8px 0 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.65; }
 .handoff-card .cta { width: 100%; max-width: 220px; margin-top: 20px; padding: .8em 1em; border-radius: 14px; }
 
+/* ---------- Rules dialog ---------- */
+#modal.rules-open { padding: 0; overflow: hidden; }
+#modal.rules-open > article { max-height: calc(94dvh - 4.5em); overflow-y: auto; overscroll-behavior: contain; }
+#modal.rules-open > .line { position: sticky; top: 0; z-index: 2; padding: 18px 24px 14px; border-bottom: 1px solid var(--border); background: var(--paper); }
+#modal.rules-open > .line h2 { font-size: 1.2rem; letter-spacing: -.02em; }
+.rules-doc {
+  display: grid;
+  gap: 14px;
+  padding: 18px 24px 22px;
+  counter-reset: rule;
+}
+.rules-item {
+  position: relative;
+  padding: 14px 16px 14px 46px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fffdf4;
+  counter-increment: rule;
+}
+.rules-item::before {
+  content: counter(rule, decimal-leading-zero);
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: var(--green);
+  font-size: .74rem;
+  font-weight: 900;
+  letter-spacing: .06em;
+  opacity: .75;
+}
+.rules-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .92rem;
+  line-height: 1.9;
+  text-align: justify;
+}
+.rules-item a { color: var(--green-deep); font-weight: 700; }
+.rules-item:last-child { background: var(--green-soft); border-color: #c5e3d8; }
+.rules-item:last-child p { color: var(--green-deep); font-weight: 700; }
+
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .home-inner { grid-template-columns: 1fr; gap: 28px; max-width: 620px; }
@@ -626,6 +668,11 @@ nav button:hover:not(:disabled) { transform: translateY(-1px); }
   .spectator-panel .row { gap: .4em; }
   .spectator-panel .foot { font-size: .72rem; }
   .handoff-card { padding: 26px 20px; }
+  .rules-doc { gap: 10px; padding: 14px 14px 18px; }
+  .rules-item { padding: 12px 12px 12px 38px; border-radius: 12px; }
+  .rules-item::before { left: 12px; top: 10px; }
+  .rules-item p { font-size: .86rem; line-height: 1.8; }
+  #modal.rules-open > .line { padding: 14px 14px 10px; }
 }
 @media (max-width: 380px) {
   .mode-pill, .battle-pill { display: none; }
