@@ -1,12 +1,49 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>回合研究所 · 风车草甸</title><link rel="stylesheet" href="arena.css"><link rel="stylesheet" href="meadow.css"></head>
-<body class="preparing">
+<title>回合研究所 · 风车草甸</title><link rel="stylesheet" href="arena.css"><link rel="stylesheet" href="meadow.css"><link rel="stylesheet" href="ui.css"></head>
+<body class="home">
 <div id="sky"></div>
 <main>
-<header><div class="brand"><svg viewBox="0 0 36 36" width="34" height="34"><path fill="#19755f" d="M2 14Q9 13 15 18Q22 4 35 4Q35 28 18 31Q4 30 2 14"/><path stroke="#fff6d8" fill="none" stroke-width="2" d="M10 20L17 26L29 11"/><circle fill="#f59638" cx="10" cy="8" r="5"/></svg>回合研究所</div>
-<div id="modes"></div>
-<nav><button id="sound" onclick="toggleSound()">音效开</button><button onclick="rules()">规则</button><button class="prep" onclick="settingsBox()">设置</button><button class="fight" onclick="detailsFor()">技能</button><button class="fight" onclick="restart()">重开</button><button class="fight" onclick="leaveArena()">备战</button></nav></header>
+<header><div class="brand-group"><div class="brand"><svg viewBox="0 0 36 36" width="34" height="34"><path fill="#19755f" d="M2 14Q9 13 15 18Q22 4 35 4Q35 28 18 31Q4 30 2 14"/><path stroke="#fff6d8" fill="none" stroke-width="2" d="M10 20L17 26L29 11"/><circle fill="#f59638" cx="10" cy="8" r="5"/></svg>回合研究所</div><div id="modeBadge" class="mode-pill prep" aria-live="polite"></div><div class="battle-pill fight"><span class="battle-pill-dot" aria-hidden="true"></span>对战 · 风车草甸</div></div>
+<nav><button id="sound" onclick="toggleSound()">音效开</button><button onclick="rules()">规则</button><button class="prep" onclick="settingsBox()">设置</button><button class="prep" onclick="goHome()">更换模式</button><button class="fight" onclick="detailsFor()">技能</button><button class="fight" onclick="restart()">重开</button><button class="fight" onclick="goHome()">首页</button><button class="fight" onclick="leaveArena()">备战</button></nav></header>
+<section id="home" class="home-screen" aria-labelledby="homeTitle">
+  <div class="home-inner">
+    <div class="home-hero">
+      <p class="home-eyebrow"><span class="home-dot" aria-hidden="true"></span>回合研究所 · 风车草甸 <span class="home-version">V23</span></p>
+      <h1 id="homeTitle"><span class="home-title-main">回合研究所</span><span class="home-title-sub">洛克王国世界 · 回合对战模拟器</span></h1>
+      <p class="home-desc">选择对战模式，配置双方阵容，在风车草甸上推演每一回合。</p>
+      <ul class="home-stats" aria-label="图鉴数据">
+        <li><strong>608</strong><span>图鉴技能</span></li>
+        <li><strong>540</strong><span>形态特性</span></li>
+        <li><strong>18</strong><span>系别</span></li>
+      </ul>
+    </div>
+    <div class="home-modes-panel">
+      <div class="home-panel-head">
+        <p class="home-panel-kicker">对战模式</p>
+        <h2>选择对战模式</h2>
+      </div>
+      <div id="homeModes" class="home-modes">
+        <button class="mode-card pve" type="button" onclick="chooseMode(0)">
+          <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></svg></span>
+          <span class="mode-copy"><strong>PvE 人机</strong><small>单人 · 电脑对手</small><span>与启发式电脑对手对战，适合练习配队与出招。</span></span>
+          <span class="mode-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+        <button class="mode-card eve" type="button" onclick="chooseMode(1)">
+          <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
+          <span class="mode-copy"><strong>EvE 观战</strong><small>自动 · 逐回合</small><span>双方由电脑独立决策，可自动播放或逐回合推演。</span></span>
+          <span class="mode-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+        <button class="mode-card pvp" type="button" onclick="chooseMode(2)">
+          <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M2.5 20c.4-3.2 2.5-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15 15.2c2.9.1 4.8 1.8 5.2 4.8"/></svg></span>
+          <span class="mode-copy"><strong>PvP 双人</strong><small>同设备 · 双人</small><span>同设备双人轮流暗选，双方锁定后一起揭晓行动。</span></span>
+          <span class="mode-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+      </div>
+      <p class="home-panel-foot">进入备战可调整阵容、道具与设置。</p>
+    </div>
+  </div>
+</section>
 <div id="field"></div>
 <section id="setup" class="prep"></section>
 <section class="fight" id="dock"><div id="ribbon"><div class="logs"><button onclick="logBook()">记录</button><button onclick="review()">复盘</button></div><div id="msg" aria-live="polite"></div><button onclick="saveLog()">导出</button></div>

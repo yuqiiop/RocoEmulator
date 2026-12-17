@@ -4,7 +4,7 @@
 
 在线页面：<https://bronya.xyz.ci/RocoEmulator/>
 
-![对战界面](docs/screenshots/battle.webp)
+![首页](docs/screenshots/home.webp)
 
 ## 功能
 
@@ -30,8 +30,8 @@ python -m http.server 8000
 
 ## 使用
 
-1. 打开 `index.html`，选择 PvE 人机、EvE 观战或 PvP 双人。
-2. 双方分别选择阵容。点击「编辑阵容」可调整成员、首发、配招、道具、血脉、性格、个体值与体重。
+1. 打开 `index.html`，在首页选择 PvE 人机、EvE 观战或 PvP 双人。
+2. 进入备战后，双方分别选择阵容。点击「编辑阵容」可调整成员、首发、配招、道具、血脉、性格、个体值与体重。
 3. 点击「开始对战」。对战中可查看技能详情、克制关系、伤害预估、状态图标与队伍详情。
 4. 通过「记录」「复盘」查看过程，使用「导出」保存当前对局 JSON。
 
@@ -40,7 +40,7 @@ python -m http.server 8000
 ```text
 .
 ├── index.html              入口页面
-├── arena.css / meadow.css  界面样式
+├── arena.css / meadow.css / ui.css  界面样式
 ├── *.js                    运行时脚本（数据、规则、引擎、界面）
 ├── assets/                 本地 WebP 素材与索引
 ├── tests/                  引擎回归、覆盖率导出、浏览器回归

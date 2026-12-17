@@ -11,14 +11,31 @@ with sync_playwright() as pw:
  p=b.new_page(viewport={'width':1250,'height':1210});errors=[];p.on('pageerror',lambda e:errors.append(e));p.set_default_timeout(4000)
  p.context.set_offline(True)
  p.goto(GAME.as_uri())
+ assert p.evaluate("document.body.classList.contains('home')")
  def click(s):p.get_by_text(s,exact=True).first.click()
  def dimensions():
-  return p.evaluate("""()=>Array.from(document.querySelectorAll('header button,#setup button,#controls button,.meter,.bench button,.conditions,.round,#ribbon button')).filter(x=>{let b=x.getBoundingClientRect();return b.width&&(b.bottom>innerHeight+1||b.top<0||b.left<0||b.right>innerWidth+1||x.scrollHeight>x.clientHeight+2)}).map(x=>x.innerText)""")
+  return p.evaluate("""()=>Array.from(document.querySelectorAll('header button,#home .mode-card,#setup button,#controls button,.meter,.bench button,.conditions,.round,#ribbon button')).filter(x=>{let b=x.getBoundingClientRect();return b.width&&(b.bottom>innerHeight+1||b.top<0||b.left<0||b.right>innerWidth+1||x.scrollHeight>x.clientHeight+2)}).map(x=>x.innerText)""")
+ def at_home():return p.evaluate("document.body.classList.contains('home')")
+ def at_prep():return p.evaluate("document.body.classList.contains('preparing')")
+ def at_battle():return p.evaluate("document.body.classList.contains('playing')")
+ def go_home():
+  if at_battle():click('备战')
+  if at_prep():click('更换模式')
+ def choose_mode(label):
+  if not at_home():go_home()
+  click(label)
+ def start_mode(label):
+  choose_mode(label);click('开始对战')
  for w,h in [(1920,1080),(1280,720),(1024,600),(390,844),(360,740),(844,390),(1366,768)]:
   p.set_viewport_size({'width':w,'height':h})
+  print('home',w,dimensions());assert not dimensions()
+  if w==1366:p.screenshot(path=str(SHOTS/'home.png'))
+  choose_mode('PvE 人机')
+  assert 'PvE 人机' in p.inner_text('#modeBadge')
   print('lobby',w,dimensions());assert not dimensions()
   if w==1366:p.screenshot(path=str(SHOTS/'lobby.png'))
   click('开始对战')
+  assert not any(label in p.inner_text('header') for label in ['PvE 人机','EvE 观战','PvP 双人'])
   print('battle',w,dimensions());assert not dimensions()
   if w==1366:p.wait_for_timeout(950);p.screenshot(path=str(SHOTS/'battle.png'))
   if w==390:p.wait_for_timeout(950);p.screenshot(path=str(SHOTS/'mobile.png'))
@@ -26,13 +43,16 @@ with sync_playwright() as pw:
   click('备战')
  assert p.evaluate('context.state')=='running'
  click('音效开');p.reload();assert p.inner_text('#sound')=='音效关';click('音效关')
+ choose_mode('PvE 人机')
  click('设置');p.fill('input[type=number]','507');click('完成')
  p.locator('.teamhead button').first.click();p.fill('#teamName','测试阵容甲')
  p.locator('.editdeck button').nth(1).click();click('设为首发');p.select_option('.editbar select','2');click('保存为新阵容')
  p.locator('.teamfoot button').last.click();p.fill('#teamName','测试阵容乙');click('保存为新阵容');p.reload()
  assert p.evaluate('library.length===6&&config[0][0].id===62&&chosen.join()==="4,5"&&loadouts[0]===2&&seed===507')
+ choose_mode('PvE 人机')
  p.locator('.teamhead button').last.click();p.fill('#teamName','测试改名');click('保存阵容');p.reload()
  assert p.evaluate('library[5].name==="测试改名"')
+ choose_mode('PvE 人机')
  p.once('dialog',lambda d:d.accept());p.locator('.teamhead button').last.click();click('删除')
  assert p.evaluate('library.length===5&&chosen[1]===1')
  p.locator('.teamhead select').first.select_option('0');p.locator('.teamhead select').last.select_option('1')
@@ -41,15 +61,15 @@ with sync_playwright() as pw:
  p.set_viewport_size({'width':390,'height':844});click('规则');click('下一页');assert p.evaluate('document.getElementsByTagName("article")[0].scrollTop>0');click('关闭')
  p.set_viewport_size({'width':1366,'height':768});click('记录');assert '先行动' in p.inner_text('#modal');click('关闭')
  p.on('dialog',lambda d:d.accept())
- click('PvP 双人');click('聚能 +5');assert p.evaluate('document.body.children[1].inert');click('查看并选择');p.locator('.skills .move button:first-child').nth(1).click();p.wait_for_function('!busy');print(p.evaluate('G.log.slice(-4)'))
- click('EvE 观战');click('4×');click('自动播放');p.wait_for_function('G.r>2');click('暂停');p.wait_for_function('!busy')
- click('PvE 人机')
+ start_mode('PvP 双人');click('聚能 +5');assert p.evaluate('document.body.children[1].inert');click('查看并选择');p.locator('.skills .move button:first-child').nth(1).click();p.wait_for_function('!busy');print(p.evaluate('G.log.slice(-4)'))
+ start_mode('EvE 观战');click('4×');click('自动播放');p.wait_for_function('G.r>2');click('暂停');p.wait_for_function('!busy')
+ start_mode('PvE 人机')
  p.set_viewport_size({'width':390,'height':844});p.screenshot(path=str(SHOTS/'mob.png'));print(p.evaluate('document.body.scrollWidth'))
  click('换位');p.locator('.teams button').nth(2).click();p.wait_for_function('!busy');print(p.evaluate('front(0).id'))
  click("技能");click("关闭")
  p.evaluate("restart(1,true);speed=1000;toggleAuto()")
  p.wait_for_function("G.end && !busy",timeout=20000);print(p.evaluate("[G.r,G.end]"))
- click('备战');click('PvE 人机');p.locator('.teamhead button').first.click();p.locator('button:has-text("搜索换宠")').first.click();p.fill('#query','巨鼓象');p.locator('.matches button').first.click();p.get_by_text('查阅技能池').first.click();click('返回编队');click('保存为新阵容');click('开始对战');assert p.evaluate('front(0).id')==372
+ click('备战');choose_mode('PvE 人机');p.locator('.teamhead button').first.click();p.locator('button:has-text("搜索换宠")').first.click();p.fill('#query','巨鼓象');p.locator('.matches button').first.click();p.get_by_text('查阅技能池').first.click();click('返回编队');click('保存为新阵容');click('开始对战');assert p.evaluate('front(0).id')==372
  p.set_viewport_size({'width':1240,'height':990});p.evaluate('speed=10');click('聚能 +5');p.wait_for_function('!busy');print(p.evaluate('front(0).m'))
  p.evaluate('restart(0,true)')
  p.locator('.move').first.hover();p.wait_for_selector('#tooltip:visible');print(p.inner_text('#tooltip'));p.screenshot(path=str(SHOTS/'tip.png'))
@@ -161,7 +181,7 @@ with sync_playwright() as pw:
  assert p.evaluate('''()=>{const a=[...document.querySelectorAll('.pickmoves select')];return a.every((s,j)=>a.every((other,k)=>j===k||[...s.options].some(o=>o.value===other.value&&o.disabled)))}''')
  p.evaluate('chooseSlot(0,1,draft[tab][0].m[0])');assert p.evaluate('new Set(draft[tab][0].m).size===4')
  click('保存阵容');p.reload();assert p.evaluate("config[0][0].n==='急躁'")
- click('PvP 双人');click('开始对战')
+ start_mode('PvP 双人')
  p.evaluate("front(0).m[0]='遁地';front(1).m[0]='抓挠';drawControls()")
  p.locator('.move button:first-child').first.click();assert p.locator('.teams button').count()==6
  p.locator('.teams button').nth(1).click();click('查看并选择');assert p.locator('.castBubble').count()==0
@@ -231,7 +251,7 @@ with sync_playwright() as pw:
  p.select_option('#catchBall','网兜球');p.fill('#bodyWeight','6.1');p.mouse.move(5,5);assert '能耗 −1' in p.inner_text('#ballHint');p.screenshot(path=str(SHOTS/'ball18.png'))
  p.set_viewport_size({'width':390,'height':844});assert p.evaluate('$("modal").scrollWidth<=$("modal").clientWidth');p.set_viewport_size({'width':1366,'height':768})
  click('保存为新阵容');p.reload();assert p.evaluate("config[0][0].ball==='网兜球'&&config[0][0].weights[319]===6.1")
- click('开始对战');assert p.evaluate('front(0).combo===1&&front(0).wet===1')
+ start_mode('PvE 人机');assert p.evaluate('front(0).combo===1&&front(0).wet===1')
  p.evaluate("config[1][0]=build(492);restart(2,true);front(0).m=['折射','电弧','齿轮扭矩','水炮'];drawControls()")
  assert '点' in p.inner_text('.h1 .conditions')
  p.locator('.more').first.click();assert '机械 · 物防 +30%' in p.inner_text('#modal') and '电 · 速度 +20' in p.inner_text('#modal');click('关闭')
@@ -327,5 +347,3 @@ with sync_playwright() as pw:
  print('V23 status, hover, paging and concealment OK')
  assert not errors,errors
  b.close()
-
-

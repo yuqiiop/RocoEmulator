@@ -1,4 +1,4 @@
-let preparing=true,library=[],chosen=[0,1],hovered=[0,0],remembered=false
+let preparing=true,atHome=true,library=[],chosen=[0,1],hovered=[0,0],remembered=false
 const vault='roco.teams.v12'
 const escapeUI=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function saveVault(){
@@ -14,6 +14,7 @@ function loadVault(){
    library=x.library;for(const entry of library)for(const pet of entry.team)pet.n=natureName(pet.n);chosen=x.chosen;mode=x.mode;seed=x.seed;Object.assign(gearRules,x.gearRules)
   }
  }catch{}
+ config=chosen.map(j=>structuredClone(library[j].team));loadouts=chosen.map(j=>library[j].item)
  saveVault()
 }
 function focusPet(i,j){
@@ -29,12 +30,31 @@ function mount(i,p){
 function teamSelect(i){
  return select(library.map((x,j)=>[j,escapeUI(x.name)]),chosen[i],'chosen['+i+']=+this.value;prepare()')
 }
+function renderHome(){
+ document.querySelectorAll('#homeModes .mode-card').forEach((el,i)=>el.classList.toggle('current',i===mode))
+}
+function showHome(){
+ if($('modal').open)$('modal').close()
+ close23();clearCasts();preparing=true;atHome=true;auto=false;busy=false;clearTimeout(timer);epoch++;armed=false;hideTip()
+ document.body.className='home';document.querySelector('main').inert=false
+ $('cover').innerHTML='';$('controls').innerHTML='';$('msg').textContent=''
+ $('field').innerHTML='';$('setup').innerHTML='';$('modeBadge').innerHTML=''
+ renderHome();saveVault()
+}
+function chooseMode(i){
+ mode=i;prepare()
+}
+function goHome(){
+ if(!preparing&&typeof G!=='undefined'&&G&&!G.end&&(busy||G.r>1)&&!confirm('结束本局并返回首页？'))return
+ showHome()
+}
 function prepare(){
  close23()
- clearCasts();preparing=true;auto=false;busy=false;clearTimeout(timer);epoch++;armed=false;hideTip()
+ clearCasts();preparing=true;atHome=false;auto=false;busy=false;clearTimeout(timer);epoch++;armed=false;hideTip()
  document.body.className='preparing';$('cover').innerHTML='';$('controls').innerHTML=''
+ document.querySelector('main').inert=false
  config=chosen.map(j=>structuredClone(library[j].team));loadouts=chosen.map(j=>library[j].item)
- $('modes').innerHTML=modes.map((s,i)=>btn(s,'mode='+i+';prepare()',i===mode?'on':'')).join('')
+ $('modeBadge').innerHTML='<span class="mode-pill-dot" aria-hidden="true"></span>'+modes[mode]
  $('field').innerHTML=[0,1].map(i=>mount(i,config[i][0])+'<div class="caption side'+i+'" id="caption'+i+'"></div>').join('')+'<div class="versus"><span>VS</span></div>'
  $('setup').innerHTML=[0,1].map(i=>'<div class="squad side'+i+'"><div class="teamhead"><em>'+(mode===1||mode===0&&i?'电脑 '+(i+1):'玩家 '+(i+1))+'</em>'+teamSelect(i)+btn('编辑阵容','edit('+i+')')+'</div><div class="deck" id="deck'+i+'">'+config[i].map((p,j)=>'<button title="'+title(p)+'" onclick="focusPet('+i+','+j+')">'+face(p)+'<small>'+title(p)+'</small></button>').join('')+'</div><div class="teamfoot"><span>道具　'+itemNames[loadouts[i]]+'</span>'+btn('另存阵容','edit('+i+',true)')+'</div></div>').join('')+'<div class="launch">'+btn('开始对战','startMatch()','cta')+'<small>第 1 位为首发</small></div>'
  for(let i of [0,1])focusPet(i,0)
@@ -46,7 +66,7 @@ function settingsBox(){
 }
 function startMatch(){
  if(config.some(team=>team.some(p=>!legalSlots21(p))))return alert('请编辑阵容，每只精灵需配备四个技能，仅盲从可重复携带借用、取念、复写')
- preparing=false;document.body.className='playing';saveVault();restart(mode,true)
+ preparing=false;atHome=false;document.body.className='playing';saveVault();restart(mode,true)
  ;[330,494,660].forEach((hz,j)=>toneFX(hz,hz,.45,.05,j*.08))
 }
 function leaveArena(){
@@ -155,7 +175,7 @@ function pages(n=0){
 }
 window.addEventListener('resize',()=>pages())
 $('modal').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'){const el=e.target.closest('article');pages(Math.floor(el.scrollTop/Math.max(1,el.clientHeight-Math.min(80,Math.floor(el.clientHeight/3)))))}},true)
-meadow();loadVault();prepare()
+meadow();loadVault();showHome()
 
 function natureLabel(name){
  const key=natureName(name),[up,down]=traits[key]

@@ -36,6 +36,8 @@ function meadow(){
  </svg>`
  const svg=$('sky').firstElementChild
  svg.setAttribute("xmlns","http://www.w3.org/2000/svg")
- $('field').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg.outerHTML)+'")'
+ const bg='url("data:image/svg+xml,'+encodeURIComponent(svg.outerHTML)+'")'
+ $('field').style.backgroundImage=bg
+ if($('home'))$('home').style.backgroundImage=bg
  $('sky').replaceChildren()
 }

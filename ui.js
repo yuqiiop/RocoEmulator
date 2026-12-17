@@ -7,7 +7,6 @@ function restart(m=mode,force=false){
  hideTip()
  if(!force&&G&&(busy||G.r>1)&&!G.end&&!confirm('结束当前对局并重新开始？'))return;
  armed=false;clearTimeout(timer);epoch++;mode=m;if(m!==1)speed=1;auto=false;busy=false;seat=0;orders=[];phase='';$('cover').innerHTML='';
- $('modes').innerHTML=modes.map((v,i)=>btn(v,'restart('+i+')',i===mode?'on':'')).join('');
  clearCasts();rounds=[];fresh(config,seed);board();promptTurn()
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const banner=document.createElement('div');banner.className='banner';banner.textContent='对战开始'
@@ -16,7 +15,7 @@ function restart(m=mode,force=false){
 }
 function showSeat(i,hide=false){
  extraPage22=false;armed=false;seat=i;drawControls();
- document.querySelector('main').inert=hide; if(hide)$('cover').innerHTML='<h2>请将屏幕交给'+who(i)+'</h2><p>双方锁定后一起揭晓行动</p>'+btn('查看并选择','reveal()','cta')
+ document.querySelector('main').inert=hide; if(hide)$('cover').innerHTML='<div class="handoff-card"><div class="handoff-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20"/><path d="M6.7 6.7C4.1 8.4 2.5 11 2.5 12s3.5 6 9.5 6c1.8 0 3.4-.5 4.8-1.3"/><path d="M9.9 5.2A10 10 0 0 1 12 5c6 0 9.5 6 9.5 6a17 17 0 0 1-2.7 3.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div><p class="handoff-kicker">PvP 双人 · 轮换操作</p><h2>请将屏幕交给'+who(i)+'</h2><p>双方锁定后一起揭晓行动</p>'+btn('查看并选择','reveal()','cta')+'</div>'
 }
 function reveal(){$('cover').innerHTML='';document.querySelector('main').inert=false}
 function promptTurn(){
@@ -31,10 +30,11 @@ function promptTurn(){
 }
 function drawControls(){
  let u=$('controls'),s=G.s[seat],p=front(seat),q=front(1-seat);
- if(G.end){$('msg').textContent=G.end;u.innerHTML='<div class="line"><h2>'+G.end+'</h2>'+btn('再来一局','restart(mode,true)','cta')+btn('导出记录','saveLog()')+'</div>';return}
+ document.querySelectorAll('.hud').forEach((el,i)=>el.classList.toggle('active',mode!==1&&i===seat&&!G.end))
+ if(G.end){$('msg').textContent=G.end;u.innerHTML='<div class="line"><h2>'+G.end+'</h2>'+btn('再来一局','restart(mode,true)','cta')+btn('导出记录','saveLog()')+btn('返回首页','goHome()')+'</div>';return}
  if(mode===1){
- $('msg').textContent=auto?'正在观战 · 双方独立决策':'观战模式 · 可逐回合推演或自动播放';
- u.innerHTML='<div class="row">'+btn(auto?'暂停':'自动播放','toggleAuto()','cta')+btn('下一回合','step()','',busy||auto)+[1,2,4].map(x=>btn(x+'×','speed='+x+';drawControls()',speed===x?'on':'')).join('')+'</div><p class="foot">启发式电脑 · 不读取对手本回合选择</p>';return
+  $('msg').textContent=auto?'正在观战 · 双方独立决策':'观战 · 自动播放或逐回合';
+  u.innerHTML='<div class="spectator-panel"><div class="spectator-head"><b>观战控制</b><small>双方由电脑独立决策</small></div><div class="row">'+btn(auto?'暂停':'自动播放','toggleAuto()','cta')+btn('下一回合','step()','',busy||auto)+[1,2,4].map(x=>btn(x+'×','speed='+x+';drawControls()',speed===x?'on':'')).join('')+'</div><p class="foot">启发式电脑 · 不读取对手本回合选择</p></div>';return
  }
  let replace=phase==='replace';
  $('msg').textContent=(mode===2?who(seat)+' · ':'')+(replace?'选择替补上场，不消耗行动':(p.mask?basePet(p).name+' · '+p.hp+' HP · '+p.en+' EN':title(p))+(armed?' · 已预选道具，选择技能后生效':' 将如何行动？'));

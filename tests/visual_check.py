@@ -13,10 +13,15 @@ with sync_playwright() as pw:
  p.goto(GAME.as_uri())
  def click(s):p.get_by_text(s,exact=True).first.click()
  def dimensions():
-  return p.evaluate("""()=>Array.from(document.querySelectorAll('header button,#setup button,#controls button,.meter,.bench button,.conditions,.round,#ribbon button')).filter(x=>{let b=x.getBoundingClientRect();return b.width&&(b.bottom>innerHeight+1||b.top<0||b.left<0||b.right>innerWidth+1||x.scrollHeight>x.clientHeight+2)}).map(x=>x.innerText)""")
+  return p.evaluate("""()=>Array.from(document.querySelectorAll('header button,#home .mode-card,#setup button,#controls button,.meter,.bench button,.conditions,.round,#ribbon button')).filter(x=>{let b=x.getBoundingClientRect();return b.width&&(b.bottom>innerHeight+1||b.top<0||b.left<0||b.right>innerWidth+1||x.scrollHeight>x.clientHeight+2)}).map(x=>x.innerText)""")
+ def choose_mode(label):
+  if p.evaluate("document.body.classList.contains('preparing')"):click('更换模式')
+  click(label)
 
  for w,h in [(1366,768),(390,844),(844,390)]:
   p.set_viewport_size({'width':w,'height':h})
+  print('home',w,dimensions(),errors)
+  choose_mode('PvE 人机')
   print(w,dimensions(),errors)
   p.screenshot(path=str(SHOTS/('prep23'+str(w)+'.png')))
   click('开始对战')
@@ -30,7 +35,8 @@ with sync_playwright() as pw:
  p.screenshot(path=str(SHOTS/'edit23.png'))
  t=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
  t.context.set_offline(True)
- t.goto(Path('index.html').resolve().as_uri())
+ t.goto(GAME.as_uri())
+ t.get_by_text('PvE 人机',exact=True).tap()
  t.get_by_text('开始对战',exact=True).tap()
  t.evaluate('front(0).burn=3;board()')
  tag=t.locator('.signal[aria-label="灼烧 3"]')
