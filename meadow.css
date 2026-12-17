@@ -1,0 +1,129 @@
+/* Windmill meadow */
+:root{color-scheme:light;--a:#147762;--b:#ac462a;--gold:#a85a0c;--mut:#526960;--bd:#bfcabe;--panel:#fffdf4;--ink:#1e4039;--paper:#faf7e9}
+body{background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei UI",sans-serif}
+#sky{inset:0;background:#bce3df}
+#sky:after{background:none}
+#field{overflow:hidden}
+main{background:none}
+button,select,input,dialog button,dialog select,dialog input{background:#fffef6;color:var(--ink);border-color:#c7cebd;border-radius:6px;box-shadow:none}
+button:hover:not(:disabled),select:hover,button.on,.chosen,button.active{background:#e1f1e3;box-shadow:none;border-color:var(--tint)}
+button:focus-visible{outline:3px solid #cf6125;outline-offset:2px}
+header{background:#fffbef;border-bottom:1px solid #d8d9bb;box-shadow:0 2px 0 #34584116}
+.brand{color:#195849;letter-spacing:.04em}
+#modes{background:none;border:0;border-radius:0;gap:.25em;padding:0;height:100%}
+#modes button{height:100%;border:0;border-radius:0;color:#51685f}
+#modes button.on{background:#e8f0df;color:#135d4b;box-shadow:inset 0 -4px #19785d}
+nav button,#ribbon button,.teamfoot button{border-color:transparent;font-weight:bold}
+#sky{display:none}
+#field{background:#b7e3da}
+#field>#sky{display:block;z-index:-2}
+.actor:before,.pedestal:before,.pedestal:after,.versus:before{display:none}
+.pedestal{background:radial-gradient(ellipse closest-side,#385e4299,#527b4b42 76%,transparent);box-shadow:none;border:none;height:16%;bottom:-4%}
+.figure{filter:drop-shadow(0 6px 2px #3b502f40)}
+.caption,.hud{text-shadow:none}
+.caption b{color:#153f3d;text-shadow:0 2px #ffffff80;letter-spacing:.02em}
+.caption small{color:#244c46;font-weight:bold}
+.caption .type,.type{background:none;color:#21433f!important;border:none;font-weight:bold}
+.versus{background:none;border:none;box-shadow:none;top:40%}
+.versus span{color:#fff9df;font:italic 1000 min(5vw,8vh) Georgia;letter-spacing:-.08em;text-shadow:0 4px #335d54;-webkit-text-stroke:1.4px #335d54;rotate:-8deg}
+#setup,#dock{background:var(--paper);border-top:3px solid #316552;box-shadow:none}
+#setup{padding-top:1.4vh;padding-bottom:1.6vh}
+.squad{background:none;box-shadow:none;border:0;padding:.4em 0;border-radius:0}
+.teamhead em{padding:.38em .9em;background:var(--tint);color:white;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+.teamhead select{background:transparent;border:0;font-size:1.08em}
+.teamhead button,.teamfoot button{border:1px solid #b9c4ad}
+.deck button{background:#ebeedd;border:1px solid transparent;border-radius:6px}
+.deck .chosen,.deck button:hover:not(:disabled){background:#fff9d7;box-shadow:inset 0 -4px var(--tint);border-color:var(--tint)}
+.deck small{color:var(--ink)}
+.launch .cta,button.cta{color:#482c14;background:#ffbd45;border:2px solid #814728;border-radius:8px;box-shadow:0 4px #824923}
+button.cta:hover:not(:disabled){background:#ffce60;border-color:#814728;box-shadow:0 4px #824923}
+.launch small{color:#546157}
+.playing .actor{bottom:12%;height:59%}
+.hud{bottom:1.7%;pointer-events:none}
+.hud button{pointer-events:auto}
+.meter,.meter:hover:not(:disabled){background:#fffdf0f5;border:0;border-radius:8px;box-shadow:0 3px 0 #204f4673}
+.meter>.portrait{background:#dbe9d8;border:0}
+.meter em{color:var(--tint)}
+.hp{border-radius:4px;border:1px solid #254d43;background:#354b44}
+.hp i{background:#4aba78}
+.hp b{color:#fff;text-shadow:0 1px 2px #143e29,1px 0 #154931,-1px 0 #154931}
+.en i{background:#d5ded5;border-radius:1px}
+.en i.full{background:#eda92e}
+.bench button{background:#fffcefdf;border-color:#f8f4d5;box-shadow:0 2px 0 #24594357}
+.round{background:#20544b;color:#fff8d9;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%);box-shadow:none;padding-bottom:1.25em}
+.round b,.round small{color:#fff8d9}
+#msg{color:#295446}
+#ribbon button{color:#416457}
+.move button:first-child,.move button:first-child:hover:not(:disabled){background:#fffef7;border:1px solid #bfc9b4;border-left:5px solid var(--t);border-radius:6px;box-shadow:0 3px #d6d8c5}
+.move button:first-child:hover:not(:disabled){background:#fff4d5;box-shadow:0 3px #d6983d;transform:translateY(-2px)}
+.move small,.move small *{color:#526961!important}
+.move .price{color:#844f12}
+.move .more{background:none;border:0;color:#476359}
+.commands button,.commands .on{background:#225d50;color:#fffcef;border:none;border-radius:6px}
+.commands button:hover:not(:disabled){background:#337968}
+.commands .focus,.commands .focus:hover:not(:disabled){background:#ffbe45;color:#492e14}
+.commands button:disabled{background:#d4daca;color:#506052;opacity:1}
+.castBubble,.castTrail{background:#fffbee;border:2px solid var(--accent);box-shadow:0 3px #164b3933}
+.castBubble b{color:var(--ink)}
+#modal,#tooltip,#cover{color:var(--ink);background:var(--paper);border-color:#9fac94;box-shadow:0 18px 60px #143f3866}
+#modal::backdrop{background:#0c322e88}
+#modal :is(article,section,details,summary,button:not(.cta),select,input,td,th){background-color:#fffef6;background-image:none;color:var(--ink);border-color:#c7cebd}
+#modal button:is(:hover,.on,.chosen,.active){background:#d6ead6;border-color:var(--a)}
+#modal :is(small,em,.mut){color:#4c665a}
+#modal [style*="color:"],#tooltip [style*="color:"]{color:var(--ink)!important}
+.hud .conditions{position:absolute;bottom:0;display:flex;flex-direction:row-reverse;gap:5px;max-width:none;width:100%;overflow:visible;margin:0;padding:0;border:0;border-radius:0;background:none;pointer-events:none;align-items:center;--unit:clamp(29px,4.8vh,49px)}
+.h0 .conditions{right:-12%}
+.h1 .conditions{left:-12%;flex-direction:row}
+.hud .signal{position:relative;flex:none;display:grid;place-items:center;background:#235949;color:white;border:2px solid #fffee9;border-radius:8px;width:var(--unit);height:var(--unit);box-shadow:0 2px 3px #14392f66;padding:3px;pointer-events:auto}
+.signal.mark{border-color:#ffe596;border-radius:50%}
+.signal.harm{background:#863e47}
+.signal.neutral,.signal.all23{background:#365869}
+.signal.passive{background:#92561f}
+.signal svg,.signalPic{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
+.signal span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.signal i,.signal b{position:absolute;right:-4px;bottom:-4px;font:900 clamp(10px,1.6vh,15px)/1.12 Arial;background:#183e37;color:white;border-radius:3px;padding:1px 2px}
+.signal.harm b{background:#762338}
+.signal i{left:-4px;right:auto;top:-5px;bottom:auto;color:#ffdd75}
+.signal:hover:not(:disabled),.signal:focus-visible{background:#183f37;transform:translateY(-3px);border-color:#ffd06a}
+#hint23{position:fixed;z-index:15;pointer-events:none;max-width:min(300px,93vw);background:#193d35;color:#fffdf2;box-shadow:0 4px 16px #143b3655;border-radius:7px;padding:.7em 1em;font-size:14px}
+#hint23 strong{color:#ffe196;font-size:15px}
+@media(orientation:portrait){
+ .h0 .conditions{right:0}.h1 .conditions{left:0}.hud .conditions{--unit:clamp(25px,7.4vw,34px);gap:4px}
+ .playing .actor{bottom:14%;height:min(48%,46vw)}
+ #setup{padding-block:.5vh}.teamhead select{font-size:1em}
+ .move button:first-child{border-left-width:3px}
+ #modes{height:auto}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .hud .conditions{--unit:23px}.playing .actor{height:47%;bottom:15%}
+ .round{padding:.4em 1em .7em}
+ #setup{padding-block:.4vh}
+}
+
+#field{background-size:100% 100%}
+header{position:relative}
+.hud .conditions{width:94%}
+.h0 .conditions{right:-6%;justify-content:flex-start}
+.h1 .conditions{left:-6%}
+.hud .signal.page23{font-size:11px;background:#29483b}
+.signal b{font-size:clamp(9px,1.4vh,13px)}
+.natureGrid,.read,.summary,.hint,.equipment{background:#e8efdd;border-color:#c4d2be;color:var(--ink)}
+.boost{color:#097153}.drop{color:#b83d26}
+@media(orientation:portrait){
+ #field{background-size:158% 100%;background-position:55% center}
+ .hud .conditions{width:98%}
+ .h0 .conditions{right:1%}.h1 .conditions{left:1%}
+ .squad.side0,.squad.side1{left:auto;right:auto}
+ .teamfoot{top:.4em;right:0}
+ .teamhead{padding-right:6em}
+ .playing .actor{bottom:15%}
+}
+.hud .conditions{padding-bottom:4px}
+@media(min-width:821px) and (orientation:landscape){
+ .h0 .conditions:not(:has(.signal:nth-child(9))){right:10%;width:79%}
+ .h1 .conditions:not(:has(.signal:nth-child(9))){left:10%;width:79%}
+}
+@media(max-height:530px) and (orientation:landscape){.hud{bottom:0}.signal b{font-size:8px;padding:1px}}
+.read small,.explain,.hint,#tooltip .explain{color:#3f6157}
+.forecast{color:#885014}
+#modal>.line:first-child{border-bottom-color:#c7cebd}

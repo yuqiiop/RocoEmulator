@@ -1,0 +1,15 @@
+{
+  "name": "roco-emulator",
+  "version": "23.0.0",
+  "private": true,
+  "description": "洛克王国世界 · 纯前端离线回合制对战模拟器",
+  "scripts": {
+    "test": "node tools/run-tests.mjs",
+    "test:examples": "node tools/run-tests.mjs examples.js",
+    "coverage:skills": "node tools/run-tests.mjs coverage.js",
+    "coverage:traits": "node tools/run-tests.mjs trait-coverage.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

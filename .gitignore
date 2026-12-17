@@ -1,0 +1,12 @@
+# Optional local build input: runtime assets are already committed in assets/.
+/附加图标.zip
+
+# Browser regression screenshots and Python caches
+/tests/artifacts/
+__pycache__/
+*.pyc
+
+# Local tooling / OS noise
+node_modules/
+.DS_Store
+Thumbs.db
